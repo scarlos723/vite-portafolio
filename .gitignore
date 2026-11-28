@@ -1,3 +1,13 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output
+dist
+dist-ssr
+.vercel
+*.tsbuildinfo
+
 # Logs
 logs
 *.log
@@ -7,21 +17,38 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Environment variables (keep the committed template)
+.env
+.env.*
+!.env.example
 *.local
 
-# Editor directories and files
+# Tooling caches
+.eslintcache
+.cache
+.vite
+vite.config.*.timestamp-*
+coverage
+
+# OS files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Editors
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-AGENTS.md
 
+# Claude Code: share the dev-server launch config, keep personal settings local
+.claude/*
+!.claude/launch.json
+CLAUDE.local.md
+
+# Local workspace config
 pnpm-workspace.yaml

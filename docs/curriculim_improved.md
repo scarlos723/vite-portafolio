@@ -1,4 +1,4 @@
-# Carlos Sánchez — Ingeniero en Electrónica y Telemática| DevOps Engineer | Full Stack Developer
+# Carlos Sánchez — Ingeniero en Electrónica y Telemática | Cloud & DevSecOps Engineer | Full Stack Developer
 
 **Perfil**
 
@@ -10,11 +10,12 @@ Trabajo con un enfoque practico y colaborativo: itero rápido, documentando deci
 
 ## Experiencia profesional
 
-- **DevOps Engineer — BPO2B (2022 — presente)**
-  - Diseño y administración de infraestructuras en AWS: VPC, subredes, IAM gestión de secretos y controles de seguridad.
-  - Aprovisionamiento con Terraform; despliegue y operación de contenedores con Docker y Kubernetes.
-  - Implementación y mantenimiento de pipelines CI/CD con GitHub Actions; gestión de secretos y repositorios.
-  - Monitoreo, respuesta a incidentes y automatización de remediaciones (Security Hub, alertas, runbooks).
+- **Cloud & DevSecOps Engineer — BPO2B (2022 — presente)**
+  - Diseño y administración de infraestructura en AWS con Terraform: VPC, ECS (Fargate/EC2), ALB y API Gateway, en múltiples entornos según el cliente o la empresa.
+  - Seguridad cloud: IAM con RBAC, acceso SSO a Bedrock, Security Hub, gestión de secretos y remediación de hallazgos.
+  - Pipelines CI/CD y repositorios en GitHub; desarrollo de APIs y Lambdas.
+  - Análisis de recursos y costos (FinOps), monitoreo y troubleshooting entre capas.
+  - Integración de herramientas de IA (asistentes de código, agentes, MCP) en el flujo DevOps, con revisión humana.
 
 - **Desarrollador / Ingeniero Frontend — BPO2B (2021 — 2022)**
   - Desarrollo de sitios en React para clientes del Reino Unido; entrega de MVPs y mejoras iterativas.
