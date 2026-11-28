@@ -5,6 +5,8 @@ import { ParallaxText } from "./ParallaxText";
 import { PromptHeading, TerminalWindow } from "./Terminal";
 
 const BASE_VELOCITY = 2;
+const EDGE_FADE =
+  "linear-gradient(to right, transparent, black 15%, black 85%, transparent)";
 const PER_ROW = 3;
 
 const rows = Array.from(
@@ -20,7 +22,13 @@ export const Skills = () => {
       whileInView={{ y: 0 }}
       transition={{ duration: 1 }}
     >
-      <div className="absolute top-20 xl:mt-40 pointer-events-none opacity-70">
+      {/* Capa decorativa: ocupa toda la sección, centrada con la tarjeta y
+          con los bordes desvanecidos para que el texto no se vea cortado. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-2 opacity-40"
+        style={{ maskImage: EDGE_FADE, WebkitMaskImage: EDGE_FADE }}
+      >
         {rows.map((row, i) => (
           <ParallaxText
             key={row.map((t) => t.name).join("-")}
@@ -37,7 +45,7 @@ export const Skills = () => {
           </ParallaxText>
         ))}
       </div>
-      <div className="container">
+      <div className="container relative z-10">
         <TerminalWindow
           title="~/skills/README.md"
           className="mx-auto lg:w-150 xl:w-200 backdrop-blur-md"
@@ -48,7 +56,7 @@ export const Skills = () => {
               label="Skills"
               className="text-base sm:text-2xl xl:text-4xl font-bold mb-8"
             />
-            <div className="grid gap-2 text-sm md:text-base xl:text-lg text-slate-300">
+            <div className="grid gap-2 text-sm md:text-base text-slate-300">
               <code className="mb-6">{meData.skills.description.intro}</code>
               <code className="mb-6">{meData.skills.description.enjoy}</code>
               <code className="mb-6">{meData.skills.description.personal}</code>
