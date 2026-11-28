@@ -24,6 +24,7 @@ lerna-debug.log*
 *.local
 
 # Tooling caches
+.lighthouseci
 .eslintcache
 .cache
 .vite
