@@ -21,3 +21,44 @@ body {
 }
 
 
+
+/* Scrollbar con estética de terminal (página y listas con scroll interno).
+   Chrome/Edge/Safari usan los pseudo-elementos -webkit-; Firefox solo admite
+   las propiedades estándar. No se mezclan: en Chrome, definir scrollbar-color
+   anula a ::-webkit-scrollbar. */
+:root {
+	--scroll-track: #02050a;
+	--scroll-thumb: rgba(10, 186, 255, 0.45);
+	--scroll-thumb-hover: rgba(10, 186, 255, 0.8);
+}
+
+@supports selector(::-webkit-scrollbar) {
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--scroll-track);
+		border-left: 1px solid rgba(10, 186, 255, 0.12);
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--scroll-thumb);
+		border-radius: 999px;
+		/* el borde del color del fondo hace que la barra se vea más fina */
+		border: 2px solid var(--scroll-track);
+		transition: background 0.2s;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--scroll-thumb-hover);
+	}
+	::-webkit-scrollbar-corner {
+		background: var(--scroll-track);
+	}
+}
+
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+	}
+}
