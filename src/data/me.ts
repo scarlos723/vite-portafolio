@@ -61,7 +61,7 @@ export const meData = {
   name: "Carlos Sanchez",
   title: `Ingeniero en Electrónica y Telecomunicaciones. DevOps | AWS
             Cloud Architect | Full Stack Developer`,
-  linkedin: "https://www.linkedin.com/in/carlossanchez",
+  linkedin: "https://www.linkedin.com/in/carlos-sanchez-69b277196/",
   experience: [
     {
       title: "Cloud & DevOps Engineer",
