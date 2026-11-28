@@ -1,7 +1,14 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
-import { useMemo, useRef } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
+import { useMemo, useRef, useState } from "react";
 
 import { meData } from "../data/me";
+import { PromptHeading, TerminalWindow } from "./Terminal";
 
 export const Experience = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -37,14 +44,18 @@ export const Experience = () => {
       /> */}
 
       <section className="sticky top-12 h-screen flex flex-col items-center  overflow-hidden perspective-1200">
-        <motion.h2
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold mb-12 bg-linear-to-r from-amber-200 to-blue-400 bg-clip-text text-transparent"
+          className="mb-12 px-4"
         >
-          Experiencia
-        </motion.h2>
+          <PromptHeading
+            cmd="cat experience.log"
+            label="Experiencia"
+            className="text-base sm:text-xl md:text-3xl font-bold"
+          />
+        </motion.div>
         {meData.experience.map((exp, i) => (
           <BackgroundTitle
             key={i}
@@ -83,6 +94,7 @@ interface Experience {
   company: string;
   description: string;
   dates: string;
+  jobs: string[];
 }
 
 interface ExperienceCardProps {
@@ -92,13 +104,22 @@ interface ExperienceCardProps {
   progress: ReturnType<typeof useSpring>;
 }
 
+const slug = (v: string) =>
+  v
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 const ExperienceCard = ({
   experience,
   index,
   total,
   progress,
 }: ExperienceCardProps) => {
-  const { title, company, description, dates } = experience;
+  const { title, company, description, dates, jobs } = experience;
+  const [open, setOpen] = useState(false);
 
   // Calcular rangos dinámicamente
   const step = 1 / total;
@@ -145,61 +166,111 @@ const ExperienceCard = ({
   const springRotateX = useSpring(rotateX, { stiffness: 80, damping: 20 });
   const springScale = useSpring(scale, { stiffness: 100, damping: 25 });
 
+  // Las tarjetas están apiladas: solo la visible debe recibir clics.
+  const pointerEvents = useTransform(opacity, (o) =>
+    o > 0.5 ? "auto" : "none",
+  );
+
   return (
     <>
       <motion.article
         style={{
           rotateX: springRotateX,
           opacity,
+          pointerEvents,
           scale: springScale,
 
           transformOrigin: "center center  ", // Punto de rotación atrás
         }}
         className="absolute inset-x-0 top-0 lg:top-20 mx-auto max-w-2xl cursor-default"
       >
-        <div className="relative bg-gradient-to-b  from-black/70 to-slate-800/90 border border-slate-600/50 rounded-3xl p-8 shadow-2xl overflow-hidden group hover:border-cyan-400/50 transition-colors duration-300">
-          {/* Efecto de reflejo */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-          </div>
-
+        <div className="relative group">
           {/* Sombra 3D dinámica */}
           <motion.div
-            className="absolute -inset-2 bg-black/40 rounded-3xl -z-10 blur-xl"
+            className="absolute -inset-2 bg-black/40 rounded-lg -z-10 blur-xl"
             style={{
               rotateX: springRotateX,
               opacity: useTransform(opacity, [0, 1], [0, 0.5]),
             }}
           />
 
-          <div className="relative z-10">
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
-              <div>
-                <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">
-                  {title}
-                </h3>
-                <p className="text-cyan-400 font-medium text-lg">{company}</p>
+          <TerminalWindow
+            title={`~/experience/${slug(company)}.log`}
+            className="transition-colors duration-300 group-hover:border-cyan-400/60"
+          >
+            <div className="p-6 md:p-8">
+              <p className="mb-4 text-sm text-slate-500">
+                <span className="text-emerald-400">$</span> cat {slug(title)}.md
+              </p>
+
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-6 gap-2">
+                <div>
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-1">
+                    {title}
+                  </h3>
+                  <p className="text-cyan-400 text-base">@ {company}</p>
+                </div>
+                <span className="inline-flex shrink-0 items-center rounded border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs text-emerald-400">
+                  {dates}
+                </span>
               </div>
-              <span className="inline-flex items-center px-4 py-2 rounded-full bg-slate-700/50 text-slate-300 text-sm font-mono mt-2 md:mt-0 border border-slate-600">
-                {dates}
-              </span>
-            </div>
 
-            <p className="text-slate-300 text-base leading-relaxed">
-              <code>{description}</code>
-            </p>
+              <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                <code>{description}</code>
+              </p>
 
-            {/* Indicador de progreso de tarjeta */}
-            <div className="mt-6 h-1 bg-slate-700/50 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full bg-gradient-to-r from-amber-400 to-cyan-400"
-                style={{
-                  scaleX: useTransform(progress, [start, center], [0, 1]),
-                  transformOrigin: "left",
-                }}
-              />
+              {jobs.length > 0 && (
+                <div className="mt-5">
+                  <button
+                    type="button"
+                    onClick={() => setOpen((o) => !o)}
+                    aria-expanded={open}
+                    className="text-sm text-cyan-400 transition hover:text-cyan-200 cursor-pointer"
+                  >
+                    <span className="text-emerald-400">$</span>{" "}
+                    {open ? "hide" : "ls"} ./responsabilidades{" "}
+                    <span className="text-slate-500">
+                      [{open ? "−" : "+"}
+                      {jobs.length}]
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {open && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: "easeOut" }}
+                        className="overflow-hidden"
+                      >
+                        <ul className="mt-3 max-h-[28vh] space-y-2 overflow-y-auto pr-1 text-sm text-slate-300 md:max-h-none">
+                          {jobs.map((job) => (
+                            <li key={job} className="flex gap-2">
+                              <span aria-hidden="true" className="text-emerald-400">
+                                ›
+                              </span>
+                              <span>{job}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )}
+
+              {/* Indicador de progreso de tarjeta */}
+              <div className="mt-6 h-0.5 bg-slate-700/50 overflow-hidden">
+                <motion.div
+                  className="h-full bg-gradient-to-r from-emerald-400 to-cyan-400"
+                  style={{
+                    scaleX: useTransform(progress, [start, center], [0, 1]),
+                    transformOrigin: "left",
+                  }}
+                />
+              </div>
             </div>
-          </div>
+          </TerminalWindow>
         </div>
       </motion.article>
     </>
@@ -237,7 +308,7 @@ const BackgroundTitle = (props: {
       style={{
         opacity: useTransform(progress, [start, center, end], [0, 1, 0]),
       }}
-      className="uppercase absolute z-0 top-50 lg:top-70 text-center text-4xl lg:text-8xl font-extrabold  bg-gradient-to-r from-amber-200 to-blue-400 bg-clip-text text-transparent"
+      className="uppercase absolute z-0 top-50 lg:top-70 px-4 text-center text-3xl lg:text-6xl font-extrabold tracking-tight text-cyan-300/15"
     >
       {title}
     </motion.h2>

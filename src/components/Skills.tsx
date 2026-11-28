@@ -2,83 +2,60 @@ import { motion } from "motion/react";
 
 import { meData } from "../data/me";
 import { ParallaxText } from "./ParallaxText";
+import { PromptHeading, TerminalWindow } from "./Terminal";
+
+const BASE_VELOCITY = 2;
+const PER_ROW = 3;
+
+const rows = Array.from(
+  { length: Math.ceil(meData.skills.tecnologies.length / PER_ROW) },
+  (_, i) => meData.skills.tecnologies.slice(i * PER_ROW, (i + 1) * PER_ROW),
+);
 
 export const Skills = () => {
-  const BASE_VELOCITY = 2;
   return (
     <motion.section
-      className="relative h-dvh grid content-center overflow-hidden"
+      className="relative min-h-dvh py-10 grid content-center overflow-hidden"
       initial={{ y: -200 }}
       whileInView={{ y: 0 }}
       transition={{ duration: 1 }}
     >
-      <div className="absolute top-20 xl:mt-40 pointer-events-none">
-        <ParallaxText baseVelocity={BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(0, 3).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={-BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(3, 6).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(6, 9).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={-BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(9, 12).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(12, 15).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={-BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(15, 18).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(18, 21).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
-        <ParallaxText baseVelocity={-BASE_VELOCITY}>
-          {meData.skills.tecnologies.slice(21, 24).map((tech) => (
-            <div className="inline-flex items-center">
-              <tech.icon color={tech.color} /> &nbsp; {tech.name} &nbsp;
-            </div>
-          ))}
-        </ParallaxText>
+      <div className="absolute top-20 xl:mt-40 pointer-events-none opacity-70">
+        {rows.map((row, i) => (
+          <ParallaxText
+            key={row.map((t) => t.name).join("-")}
+            baseVelocity={i % 2 === 0 ? BASE_VELOCITY : -BASE_VELOCITY}
+          >
+            {row.map((tech) => (
+              <div key={tech.name} className="inline-flex items-center">
+                <i className="not-italic text-slate-600">[</i>&nbsp;
+                <tech.icon color={tech.color} />
+                &nbsp;{tech.name}&nbsp;
+                <i className="not-italic text-slate-600">]</i>&nbsp;
+              </div>
+            ))}
+          </ParallaxText>
+        ))}
       </div>
       <div className="container">
-        <article className="mx-auto  lg:w-150 xl:w-200 p-10 rounded-2xl shadow-xl shadow-blue-200/50  backdrop-blur-md bg-linear-to-r from-slate-900/50 to-slate-800/50 border border-slate-400/50 ">
-          <h2 className="text-4xl xl:text-8xl font-bold mb-8">Skills</h2>
-          <div className="grid gap-2 text-sm md:text-lg xl:text-xl">
-            <code className="mb-6">{meData.skills.description.intro}</code>
-            <code className="mb-6">{meData.skills.description.enjoy}</code>
-            <code>{meData.skills.description.personal}</code>
-          </div>
-        </article>
+        <TerminalWindow
+          title="~/skills/README.md"
+          className="mx-auto lg:w-150 xl:w-200 backdrop-blur-md"
+        >
+          <article className="p-6 md:p-10">
+            <PromptHeading
+              cmd="cat skills.md"
+              label="Skills"
+              className="text-base sm:text-2xl xl:text-4xl font-bold mb-8"
+            />
+            <div className="grid gap-2 text-sm md:text-base xl:text-lg text-slate-300">
+              <code className="mb-6">{meData.skills.description.intro}</code>
+              <code className="mb-6">{meData.skills.description.enjoy}</code>
+              <code className="mb-6">{meData.skills.description.personal}</code>
+              <code>{meData.skills.description.ai}</code>
+            </div>
+          </article>
+        </TerminalWindow>
       </div>
     </motion.section>
   );

@@ -49,6 +49,7 @@ export interface MeData {
       intro: string;
       enjoy: string;
       personal: string;
+      ai: string;
     };
     tecnologies: {
       name: string;
@@ -59,24 +60,22 @@ export interface MeData {
 }
 export const meData = {
   name: "Carlos Sanchez",
-  title: `Ingeniero en Electrónica y Telecomunicaciones. DevOps | AWS
-            Cloud Architect | Full Stack Developer`,
+  title: `Ingeniero en Electrónica y Telecomunicaciones. Cloud & DevSecOps
+            Engineer | AWS Cloud Architect | Full Stack Developer`,
   linkedin: "https://www.linkedin.com/in/carlos-sanchez-69b277196/",
   experience: [
     {
-      title: "Cloud & DevOps Engineer",
+      title: "Cloud & DevSecOps Engineer",
       company: "BPO2B",
-      description: `Actualmente diseño y gestión de infraestructura cloud en AWS utilizando Terraform (IaC). 
-    Administración de servicios como VPC, EC2 y ECS (Fargate/EC2), implementación de pipelines CI/CD y 
-    gestión de seguridad con IAM, Security Hub y Parameter Store. Experiencia en migraciones tecnológicas, 
-    arquitecturas de microservicios, optimización de costos y soporte a equipos de desarrollo en entornos productivos.`,
+      description: `Diseño, construyo, aseguro y opero infraestructura cloud en AWS con Terraform, integrando seguridad (IAM, Security Hub) y CI/CD. Uso herramientas de IA en el flujo DevOps.`,
 
       dates: "2022 - presente",
       jobs: [
-        `Diseño y administración de infraestructuras en AWS: VPC, subredes, IAM, gestión de secretos y controles de seguridad.`,
-        `Aprovisionamiento con Terraform; despliegue y operación de contenedores mediante Docker.`,
-        `Implementación y mantenimiento de pipelines CI/CD con GitHub Actions; gestión de secretos y repositorios.`,
-        `Monitoreo, respuesta a incidentes y automatización de remediaciones (Security Hub, alertas, runbooks).`,
+        `Diseño y administración de infraestructura en AWS con Terraform: VPC, ECS (Fargate/EC2), ALB y API Gateway, en múltiples entornos según el cliente o la empresa.`,
+        `Seguridad cloud: IAM con RBAC, acceso SSO a Bedrock, Security Hub, gestión de secretos y remediación de hallazgos.`,
+        `Pipelines CI/CD y repositorios en GitHub; desarrollo de APIs y Lambdas.`,
+        `Análisis de recursos y costos (FinOps) y troubleshooting entre capas.`,
+        `Integración de herramientas de IA (asistentes de código, agentes, MCP) en el flujo DevOps, con revisión humana.`,
       ],
     },
 
@@ -115,7 +114,7 @@ export const meData = {
     {
       type: "academia",
       title: "Máster en Ingeniería de Software y Sistemas Informáticos",
-      institution: "Universidad Nacional de Colombia",
+      institution: "Universidad Internacional de La Rioja",
       description:
         "Profundizando en fundamentos de ingeniería de software con doble titulación en Inteligencia Artificial para Software y DevOps.",
       dates: "2025 – en curso",
@@ -190,7 +189,11 @@ export const meData = {
               Fuera del trabajo, me gusta el skateboarding, algo que ha
               reforzado mi disciplina, constancia y enfoque en superar desafíos
               complejos. Estoy abierto a conectar con profesionales que valoren
-              la proactividad técnica y el crecimiento mutu`,
+              la proactividad técnica y el crecimiento mutuo.`,
+      ai: `Uso herramientas de IA (asistentes de código, agentes y MCP) integradas
+              en el flujo DevOps: para generar y revisar IaC y pipelines,
+              analizar hallazgos de seguridad y documentar, siempre con
+              revisión humana antes de aplicar cambios.`,
     },
     tecnologies: [
       { name: "AWS", icon: FaAws, color: "#FF9900" },

@@ -17,8 +17,8 @@ interface Seo {
 }
 
 export default function Seo({
-  title = "Carlos Sánchez - DevOps Engineer & Full Stack Developer",
-  description = "Ingeniero DevOps/SRE y Full Stack Developer especializado en AWS, Terraform, Docker y React. +4 años implementando arquitecturas cloud-native escalables, pipelines CI/CD automatizados y soluciones de infraestructura como código (IaC).",
+  title = "Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer",
+  description = "Cloud & DevSecOps Engineer y Full Stack Developer con +4 años en AWS, Terraform, CI/CD y seguridad cloud (IAM, Security Hub). Arquitecturas cloud-native, infraestructura como código e IA aplicada al flujo DevOps.",
   imageUrl,
   keywords,
 }: SeoProps) {
@@ -28,14 +28,19 @@ export default function Seo({
   const seo: Seo = {
     title,
     description,
-    titleTemplate: "%s | Carlos Sánchez - DevOps & Full Stack",
+    titleTemplate: "%s | Portafolio",
     image: imageUrl || defaultImage,
     // url: `${url}${pathname}`
     url: `${url}`,
   };
   const defaultKeywords = [
     "Carlos Sánchez",
+    "DevSecOps Engineer",
+    "Cloud & DevSecOps Engineer",
     "DevOps Engineer",
+    "Cloud Security",
+    "Platform Engineering",
+    "FinOps",
     "SRE",
     "Full Stack Developer",
     "AWS Cloud Architect",
@@ -55,6 +60,9 @@ export default function Seo({
     "Security Hub",
     "IAM",
     "ECS",
+    "API Gateway",
+    "IA en DevOps",
+    "MCP",
     "Web3",
     "Blockchain",
     "Ingeniero Electrónica",
@@ -66,7 +74,7 @@ export default function Seo({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Carlos Sánchez",
-    jobTitle: "DevOps Engineer & Full Stack Developer",
+    jobTitle: "Cloud & DevSecOps Engineer | Full Stack Developer",
     url: url,
     sameAs: [
       "https://github.com/scarlos723",
@@ -74,7 +82,13 @@ export default function Seo({
       "https://twitter.com/723Cartman",
     ],
     knowsAbout: [
+      "DevSecOps",
       "DevOps",
+      "Cloud Security",
+      "AWS IAM",
+      "AWS Security Hub",
+      "FinOps",
+      "IA aplicada a DevOps",
       "AWS",
       "Terraform",
       "Docker",
@@ -148,7 +162,7 @@ const OpenGraph = (props: { seo: Seo; appFbId?: string }) => {
       <meta property="og:description" content={seo.description} />
       <meta
         property="og:site_name"
-        content="Carlos Sánchez - DevOps & Full Stack Developer"
+        content="Carlos Sánchez - Cloud & DevSecOps Engineer"
       />
       <meta property="og:locale" content="es_ES" />
       <meta property="og:locale:alternate" content="en_US" />
@@ -159,7 +173,7 @@ const OpenGraph = (props: { seo: Seo; appFbId?: string }) => {
       <meta property="og:image:height" content="630" />
       <meta
         property="og:image:alt"
-        content="Carlos Sánchez - DevOps Engineer & Full Stack Developer"
+        content="Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer"
       />
       <meta property="og:type" content="website" />
       {appFbId && <meta property="fb:app_id" content={appFbId} />}
@@ -179,7 +193,7 @@ const TwitterCard = (props: { seo: Seo; tagUser: string }) => {
       <meta name="twitter:image" content={seo.image} />
       <meta
         name="twitter:image:alt"
-        content="Carlos Sánchez - DevOps Engineer & Full Stack Developer"
+        content="Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer"
       />
       <meta property="twitter:url" content={seo.url} />
     </>
@@ -194,7 +208,6 @@ const LinkedIn = () => {
         property="article:author"
         content="https://www.linkedin.com/in/carlos-sanchez-69b277196/"
       />
-      á
       <meta name="author" content="Carlos Sanchez" />
     </>
   );

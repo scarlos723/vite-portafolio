@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { TerminalWindow } from "./Terminal";
 
 export const Footer = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,16 +21,23 @@ export const Footer = () => {
     <div className="relative">
       {/* Botón principal */}
       <div className="grid place-content-center pb-20">
+        <p className="mb-6 text-center font-mono text-sm text-slate-500">
+          <span className="text-emerald-400">carlos@aws</span>
+          <span>:</span>
+          <span className="text-sky-400">~</span>
+          <span>$ </span>
+          <span className="text-slate-300">echo &quot;¿Hablamos?&quot;</span>
+        </p>
         <motion.button
           onClick={() => setIsOpen(true)}
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="group relative inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#0ed5fd] to-[#7139fffb]  shadow-sm shadow-blue-300 text-white font-semibold rounded-xl hover:shadow-xl transition-all"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          className="group inline-flex items-center gap-3 rounded border border-cyan-400/60 px-8 py-4 font-mono text-cyan-300 transition hover:bg-cyan-400/10 hover:shadow-[0_0_24px_rgba(10,186,255,0.45)]"
         >
-          <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-          </svg>
-          <span>Contactar por LinkedIn</span>
+          <span aria-hidden="true" className="text-emerald-400">
+            $
+          </span>
+          <span>./contactar --linkedin</span>
         </motion.button>
       </div>
 
@@ -53,65 +61,61 @@ export const Footer = () => {
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               className="fixed inset-0 flex items-center justify-center z-50 p-4 pointer-events-none"
             >
-              <div className="bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl max-w-md w-full p-6 pointer-events-auto relative overflow-hidden">
-                {/* Decoración LinkedIn */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#0A66C2] to-[#0077B5]" />
+              <TerminalWindow
+                title="~/contacto/send_message.sh"
+                className="w-full max-w-md pointer-events-auto"
+              >
+                <div className="p-6">
+                  <p className="mb-1 text-sm text-slate-500">
+                    <span className="text-emerald-400">$</span> ./send_message.sh
+                  </p>
+                  <h3 className="text-lg font-bold text-white">
+                    Enviar mensaje
+                  </h3>
+                  <p className="mb-5 text-sm text-slate-400">
+                    Te redirigiremos a LinkedIn
+                  </p>
 
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 bg-[#0A66C2] rounded-xl flex items-center justify-center">
-                    <svg
-                      className="w-6 h-6 text-white"
-                      fill="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-white">
-                      Enviar mensaje
-                    </h3>
-                    <p className="text-sm text-slate-400">
-                      Te redirigiremos a LinkedIn
-                    </p>
-                  </div>
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="footer-message"
+                        className="block text-xs text-slate-400 mb-2"
+                      >
+                        # tu mensaje (se copiará automáticamente)
+                      </label>
+                      <textarea
+                        id="footer-message"
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        rows={4}
+                        className="w-full resize-none rounded border border-slate-700 bg-black/60 px-4 py-3 text-sm text-emerald-300 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="flex flex-col-reverse gap-3 text-sm sm:flex-row">
+                      <button
+                        type="button"
+                        onClick={() => setIsOpen(false)}
+                        className="flex-1 rounded border border-slate-600 px-4 py-3 text-slate-300 transition-colors hover:bg-slate-800"
+                      >
+                        [ cancelar ]
+                      </button>
+                      <button
+                        type="submit"
+                        className="flex-1 rounded border border-cyan-400/60 bg-cyan-400/10 px-4 py-3 font-semibold text-cyan-200 transition hover:shadow-[0_0_20px_rgba(10,186,255,0.4)]"
+                      >
+                        [ abrir linkedin ]
+                      </button>
+                    </div>
+                  </form>
+
+                  <p className="mt-4 text-center text-xs text-slate-500">
+                    El mensaje se copiará al portapapeles para que lo pegues
+                    fácilmente
+                  </p>
                 </div>
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">
-                      Tu mensaje (se copiará automáticamente)
-                    </label>
-                    <textarea
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      rows={4}
-                      className="w-full px-4 py-3 bg-slate-800 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:border-[#0A66C2] focus:outline-none resize-none"
-                    />
-                  </div>
-
-                  <div className="flex gap-3">
-                    <button
-                      type="button"
-                      onClick={() => setIsOpen(false)}
-                      className="flex-1 px-4 py-3 border border-slate-600 text-slate-300 rounded-lg hover:bg-slate-800 transition-colors"
-                    >
-                      Cancelar
-                    </button>
-                    <button
-                      type="submit"
-                      className="flex-1 px-4 py-3 bg-gradient-to-r from-[#0A66C2] to-[#0077B5] text-white font-semibold rounded-lg hover:shadow-lg hover:shadow-blue-500/25 transition-all"
-                    >
-                      Abrir LinkedIn
-                    </button>
-                  </div>
-                </form>
-
-                <p className="mt-4 text-xs text-slate-500 text-center">
-                  El mensaje se copiará al portapapeles para que lo pegues
-                  fácilmente
-                </p>
-              </div>
+              </TerminalWindow>
             </motion.div>
           </>
         )}
