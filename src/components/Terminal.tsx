@@ -23,7 +23,7 @@ export const TerminalWindow = ({
         aria-hidden="true"
         className="size-2.5 rounded-full bg-emerald-400/70"
       />
-      <span className="ml-2 truncate text-xs text-slate-500">{title}</span>
+      <span className="ml-2 truncate text-xs text-slate-400">{title}</span>
     </div>
     <div className="relative">{children}</div>
   </div>
@@ -45,9 +45,9 @@ export const PromptHeading = ({
     <span className="sr-only">{label}</span>
     <span aria-hidden="true">
       <span className="text-emerald-400">carlos@aws</span>
-      <span className="text-slate-500">:</span>
+      <span className="text-slate-400">:</span>
       <span className="text-sky-400">~</span>
-      <span className="text-slate-500">$ </span>
+      <span className="text-slate-400">$ </span>
       <span className="whitespace-nowrap">
         <span className="text-slate-100">{cmd}</span>
         <span className="ml-1 inline-block h-[0.9em] w-[0.5em] translate-y-[0.1em] animate-pulse bg-emerald-400" />

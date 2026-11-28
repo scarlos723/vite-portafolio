@@ -96,9 +96,9 @@ export const Banner = () => {
         >
           <p className="text-sm xl:text-base text-slate-400 mb-4 select-none">
             <span className="text-emerald-400">carlos@aws</span>
-            <span className="text-slate-500">:</span>
+            <span className="text-slate-400">:</span>
             <span className="text-sky-400">~</span>
-            <span className="text-slate-500">$ </span>
+            <span className="text-slate-400">$ </span>
             <span className="text-slate-100">{typed}</span>
             <span
               aria-hidden="true"

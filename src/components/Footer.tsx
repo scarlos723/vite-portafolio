@@ -21,7 +21,7 @@ export const Footer = () => {
     <div className="relative">
       {/* Botón principal */}
       <div className="grid place-content-center pb-20">
-        <p className="mb-6 text-center font-mono text-sm text-slate-500">
+        <p className="mb-6 text-center font-mono text-sm text-slate-400">
           <span className="text-emerald-400">carlos@aws</span>
           <span>:</span>
           <span className="text-sky-400">~</span>
@@ -66,7 +66,7 @@ export const Footer = () => {
                 className="w-full max-w-md pointer-events-auto"
               >
                 <div className="p-6">
-                  <p className="mb-1 text-sm text-slate-500">
+                  <p className="mb-1 text-sm text-slate-400">
                     <span className="text-emerald-400">$</span> ./send_message.sh
                   </p>
                   <h3 className="text-lg font-bold text-white">
@@ -110,7 +110,7 @@ export const Footer = () => {
                     </div>
                   </form>
 
-                  <p className="mt-4 text-center text-xs text-slate-500">
+                  <p className="mt-4 text-center text-xs text-slate-400">
                     El mensaje se copiará al portapapeles para que lo pegues
                     fácilmente
                   </p>

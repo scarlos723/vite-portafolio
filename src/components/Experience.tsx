@@ -199,7 +199,7 @@ const ExperienceCard = ({
             className="transition-colors duration-300 group-hover:border-cyan-400/60"
           >
             <div className="p-6 md:p-8">
-              <p className="mb-4 text-sm text-slate-500">
+              <p className="mb-4 text-sm text-slate-400">
                 <span className="text-emerald-400">$</span> cat {slug(title)}.md
               </p>
 
@@ -229,7 +229,7 @@ const ExperienceCard = ({
                   >
                     <span className="text-emerald-400">$</span>{" "}
                     {open ? "hide" : "ls"} ./responsabilidades{" "}
-                    <span className="text-slate-500">
+                    <span className="text-slate-400">
                       [{open ? "−" : "+"}
                       {jobs.length}]
                     </span>
