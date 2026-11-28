@@ -147,68 +147,77 @@ export default function Seo({
       <meta name="rating" content="general" />
       <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
 
-      <OpenGraph seo={seo}></OpenGraph>
-      <TwitterCard seo={seo} tagUser="@723Cartman"></TwitterCard>
-      <LinkedIn />
+      {openGraph(seo)}
+      {twitterCard(seo, "@723Cartman")}
+      {linkedIn()}
     </Helmet>
   );
 }
 
-const OpenGraph = (props: { seo: Seo; appFbId?: string }) => {
-  const { seo, appFbId } = props;
-  return (
-    <>
-      <meta property="og:title" content={seo.title} />
-      <meta property="og:description" content={seo.description} />
-      <meta
-        property="og:site_name"
-        content="Carlos Sánchez - Cloud & DevSecOps Engineer"
-      />
-      <meta property="og:locale" content="es_ES" />
-      <meta property="og:locale:alternate" content="en_US" />
-      <meta property="og:url" content={seo.url} />
-      <meta property="og:image" content={seo.image} />
-      <meta property="og:image:secure_url" content={seo.image} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta
-        property="og:image:alt"
-        content="Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer"
-      />
-      <meta property="og:type" content="website" />
-      {appFbId && <meta property="fb:app_id" content={appFbId} />}
-    </>
-  );
-};
+/*
+ * react-helmet solo lee elementos <meta>/<link>/<script> que sean hijos directos
+ * de <Helmet>. Si estos grupos fueran componentes (<OpenGraph />), Helmet los
+ * ignoraría y las etiquetas nunca llegarían al <head>. Por eso son funciones
+ * que devuelven arrays de elementos con key.
+ */
+const openGraph = (seo: Seo, appFbId?: string) => [
+  <meta key="og:title" property="og:title" content={seo.title} />,
+  <meta
+    key="og:description"
+    property="og:description"
+    content={seo.description}
+  />,
+  <meta
+    key="og:site_name"
+    property="og:site_name"
+    content="Carlos Sánchez - Cloud & DevSecOps Engineer"
+  />,
+  <meta key="og:locale" property="og:locale" content="es_ES" />,
+  <meta key="og:locale:alt" property="og:locale:alternate" content="en_US" />,
+  <meta key="og:url" property="og:url" content={seo.url} />,
+  <meta key="og:image" property="og:image" content={seo.image} />,
+  <meta
+    key="og:image:secure_url"
+    property="og:image:secure_url"
+    content={seo.image}
+  />,
+  <meta key="og:image:width" property="og:image:width" content="1200" />,
+  <meta key="og:image:height" property="og:image:height" content="630" />,
+  <meta
+    key="og:image:alt"
+    property="og:image:alt"
+    content="Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer"
+  />,
+  <meta key="og:type" property="og:type" content="website" />,
+  ...(appFbId
+    ? [<meta key="fb:app_id" property="fb:app_id" content={appFbId} />]
+    : []),
+];
 
-const TwitterCard = (props: { seo: Seo; tagUser: string }) => {
-  const { seo, tagUser } = props;
-  return (
-    <>
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content={tagUser} />
-      <meta name="twitter:creator" content={tagUser} />
-      <meta name="twitter:title" content={seo.title} />
-      <meta name="twitter:description" content={seo.description} />
-      <meta name="twitter:image" content={seo.image} />
-      <meta
-        name="twitter:image:alt"
-        content="Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer"
-      />
-      <meta property="twitter:url" content={seo.url} />
-    </>
-  );
-};
+const twitterCard = (seo: Seo, tagUser: string) => [
+  <meta key="tw:card" name="twitter:card" content="summary_large_image" />,
+  <meta key="tw:site" name="twitter:site" content={tagUser} />,
+  <meta key="tw:creator" name="twitter:creator" content={tagUser} />,
+  <meta key="tw:title" name="twitter:title" content={seo.title} />,
+  <meta
+    key="tw:description"
+    name="twitter:description"
+    content={seo.description}
+  />,
+  <meta key="tw:image" name="twitter:image" content={seo.image} />,
+  <meta
+    key="tw:image:alt"
+    name="twitter:image:alt"
+    content="Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer"
+  />,
+  <meta key="tw:url" property="twitter:url" content={seo.url} />,
+];
 
-const LinkedIn = () => {
-  return (
-    <>
-      {/* LinkedIn específico - evita duplicar meta tags de OpenGraph */}
-      <meta
-        property="article:author"
-        content="https://www.linkedin.com/in/carlos-sanchez-69b277196/"
-      />
-      <meta name="author" content="Carlos Sanchez" />
-    </>
-  );
-};
+// LinkedIn específico - evita duplicar meta tags de OpenGraph
+const linkedIn = () => [
+  <meta
+    key="article:author"
+    property="article:author"
+    content="https://www.linkedin.com/in/carlos-sanchez-69b277196/"
+  />,
+];
