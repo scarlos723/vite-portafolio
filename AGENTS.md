@@ -38,7 +38,16 @@ Optional env var: `VITE_GA_MEASUREMENT_ID` (see `.env.example`); without it GA i
 
 Single-page portfolio (React 19 + Vite + Tailwind v4 + `motion`), no router. Entry is `src/main.tsx` → **`AppTwo`**, which stacks `Banner`, `Experience`, `Skills`, `Education`, `Footer` and initializes GA/`Seo`. `src/App.tsx` is an older, unused layout — don't edit it expecting to change the site.
 
-All copy (name, title, experience, education, skills + icons/colors, LinkedIn URL) lives in `src/data/me.ts` (`meData`). Change content there rather than in components. `docs/` holds the CV markdown (`curriculim*.md`) and `perfil-profesional.md` (role positioning: "Cloud & DevSecOps Engineer" + AI in the DevOps flow); keep `me.ts` and those docs consistent.
+All copy (name, title, experience, education, skills + icons/colors, LinkedIn URL) lives in `src/data/me.ts` (`meData`, Spanish). Change content there rather than in components.
+
+### i18n (Spanish / English)
+
+No i18n library: a small React context in `src/i18n/`. `LanguageProvider` (wrapped around `AppTwo` in `main.tsx`) picks the language (`localStorage["lang"]` → `navigator.language` starting with `en` → Spanish), persists changes and sets `<html lang>`. Components call `useI18n()` and get `{ lang, setLang, t, me }`: `t` = UI strings from `src/i18n/strings.ts`, `me` = CV content for the active language. Without a provider (single-component tests) `useI18n()` falls back to Spanish.
+
+- CV content: Spanish is `meData` (`src/data/me.ts`); English is `meDataEn` (`src/data/me.en.ts`), which **inherits** language-independent fields (name, LinkedIn, cert links, education `type`, technologies) and overrides only translated text **by array index**. If you add/remove/reorder an experience or education entry in `me.ts`, update the matching arrays in `me.en.ts` (`me.en.test.ts` checks the lengths and that nothing was left untranslated).
+- UI strings: add every new key to **both** `es` and `en` in `strings.ts` (`Strings` is typed from `es`; a test checks both have the same keys). Terminal command text (`cat experience.log`, `whoami`) intentionally stays English; paths/labels that are words (`ls ./educacion`, `./contactar`) are translated.
+- SEO: `Seo.tsx` reads title/description/keywords/locale from `t.seo` and sets `<html lang>`. It also removes the static `<meta name="description">` of `index.html` (Spanish, kept for crawlers without JS) so only Helmet's localized one remains. In `pnpm dev`, StrictMode + react-helmet means Helmet tags often don't reach the DOM; verify SEO/lang on `pnpm build && pnpm preview`.
+- The language switcher (`LanguageSwitcher.tsx`) is `fixed top-3 right-3 z-50`; keep that corner free in new layouts. `docs/` holds the CV markdown (`curriculim*.md`) and `perfil-profesional.md` (role positioning: "Cloud & DevSecOps Engineer" + AI in the DevOps flow); keep `me.ts` and those docs consistent.
 
 ### Scroll-driven sections
 
@@ -52,5 +61,5 @@ The page's identity is scroll choreography, and sections depend on each other's 
 
 - Banner opacity fades are driven by a plain scroll listener writing `style.opacity`, not `motion`'s `useScroll`/`useTransform`: two scroll-linked `useTransform` opacities on sibling elements rendered with swapped/shared values (Motion's native scroll timeline). Prefer the manual listener here.
 - Typography: `JetBrains Mono Variable` (via `@fontsource-variable/jetbrains-mono`, imported in `main.tsx`) is mapped to both `--font-sans` and `--font-mono` in the `@theme` block of `src/index.css`, so the whole site is monospace. The visual direction is "terminal/tech": dark background, cyan `#0abaff` / terminal-green accents. All sections share `src/components/Terminal.tsx` (`TerminalWindow` for the 3-dot window chrome, `PromptHeading` for `carlos@aws:~$ cmd` section titles) — reuse them for new UI. Always check layouts at mobile width (375x812) too.
-- `Seo.tsx` hard-codes the production URL and LinkedIn profile; `Footer.tsx` also hard-codes the LinkedIn URL.
+- `Seo.tsx` hard-codes the production URL and LinkedIn profile (the LinkedIn link in `Footer.tsx`/`Banner.tsx` comes from `me.linkedin`).
 - Pre-existing console noise (not regressions): `key` warning in `Skills`, nested `<Helmet>` warnings, `UNSAFE_componentWillMount` from `react-helmet`.

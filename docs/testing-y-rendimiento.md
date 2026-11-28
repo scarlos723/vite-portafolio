@@ -24,6 +24,7 @@ Guía de cómo se prueba el sitio y cómo se mide su rendimiento. Los comandos v
   - `Footer`: abrir y cerrar el modal, copiar el mensaje y abrir LinkedIn.
   - `Seo`: título, descripción, JSON-LD, Open Graph y Twitter Card.
   - `NeonSphere`: solo el caso sin WebGL (degrada sin errores).
+  - `src/i18n/i18n.test.tsx` y `src/data/me.en.test.ts`: detección y persistencia del idioma, el selector, que cada sección se renderice en inglés, SEO localizado y que los diccionarios y el contenido en inglés estén completos.
 
 ### Ejecutar una prueba concreta
 

@@ -88,3 +88,16 @@ describe("Seo", () => {
     );
   });
 });
+
+describe("Seo e index.html", () => {
+  it("quita la meta description estática para que no haya dos", () => {
+    document.head.insertAdjacentHTML(
+      "beforeend",
+      '<meta name="description" content="estática">',
+    );
+    render(<Seo />);
+    expect(
+      document.querySelector('meta[name="description"]:not([data-react-helmet])'),
+    ).toBeNull();
+  });
+});

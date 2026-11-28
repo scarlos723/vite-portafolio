@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 
 import { meData } from "../data/me";
+import { useI18n } from "../i18n/context";
 import { ParallaxText } from "./ParallaxText";
 import { PromptHeading, TerminalWindow } from "./Terminal";
 
@@ -15,6 +16,7 @@ const rows = Array.from(
 );
 
 export const Skills = () => {
+  const { me, t } = useI18n();
   return (
     <motion.section
       className="relative min-h-dvh py-10 grid content-center overflow-hidden"
@@ -52,15 +54,15 @@ export const Skills = () => {
         >
           <article className="p-6 md:p-10">
             <PromptHeading
-              cmd="cat skills.md"
-              label="Skills"
+              cmd={t.skills.cmd}
+              label={t.skills.label}
               className="text-base sm:text-2xl xl:text-4xl font-bold mb-8"
             />
             <div className="grid gap-2 text-sm md:text-base text-slate-300">
-              <code className="mb-6">{meData.skills.description.intro}</code>
-              <code className="mb-6">{meData.skills.description.enjoy}</code>
-              <code className="mb-6">{meData.skills.description.personal}</code>
-              <code>{meData.skills.description.ai}</code>
+              <code className="mb-6">{me.skills.description.intro}</code>
+              <code className="mb-6">{me.skills.description.enjoy}</code>
+              <code className="mb-6">{me.skills.description.personal}</code>
+              <code>{me.skills.description.ai}</code>
             </div>
           </article>
         </TerminalWindow>

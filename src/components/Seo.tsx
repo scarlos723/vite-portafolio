@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet";
+import { useI18n } from "../i18n/context";
 import defaultImage from "/favicon_io/android-chrome-512x512.png";
 
 interface SeoProps {
@@ -17,18 +19,30 @@ interface Seo {
 }
 
 export default function Seo({
-  title = "Carlos Sánchez - Cloud & DevSecOps Engineer | Full Stack Developer",
-  description = "Cloud & DevSecOps Engineer y Full Stack Developer con +4 años en AWS, Terraform, CI/CD y seguridad cloud (IAM, Security Hub). Arquitecturas cloud-native, infraestructura como código e IA aplicada al flujo DevOps.",
+  title: titleProp,
+  description: descriptionProp,
   imageUrl,
   keywords,
 }: SeoProps) {
+  const { lang, t } = useI18n();
+  const title = titleProp ?? t.seo.title;
+  const description = descriptionProp ?? t.seo.description;
+
+  // index.html trae una <meta description> estática (para crawlers sin JS, en
+  // español). Helmet no toca etiquetas que no gestiona, así que al hidratar la
+  // quitamos para que no convivan dos descripciones en idiomas distintos.
+  useEffect(() => {
+    document
+      .querySelectorAll('meta[name="description"]:not([data-react-helmet])')
+      .forEach((el) => el.remove());
+  }, [lang]);
   //const { pathname } = useLocation()
   const url = "https://vite-portafolio-ten.vercel.app";
 
   const seo: Seo = {
     title,
     description,
-    titleTemplate: "%s | Portafolio",
+    titleTemplate: t.seo.titleTemplate,
     image: imageUrl || defaultImage,
     // url: `${url}${pathname}`
     url: `${url}`,
@@ -52,21 +66,16 @@ export default function Seo({
     "React Developer",
     "TypeScript",
     "Node.js",
-    "Microservicios",
     "Cloud Native",
-    "Arquitectura Cloud",
-    "Infraestructura como Código",
     "IaC",
     "Security Hub",
     "IAM",
     "ECS",
     "API Gateway",
-    "IA en DevOps",
     "MCP",
     "Web3",
     "Blockchain",
-    "Ingeniero Electrónica",
-    "Máster Ingeniería Software",
+    ...t.seo.keywords,
   ];
 
   // Schema.org JSON-LD para SEO estructurado
@@ -88,7 +97,7 @@ export default function Seo({
       "AWS IAM",
       "AWS Security Hub",
       "FinOps",
-      "IA aplicada a DevOps",
+      ...t.seo.knowsAbout,
       "AWS",
       "Terraform",
       "Docker",
@@ -121,12 +130,12 @@ export default function Seo({
       "@type": "Person",
       name: "Carlos Sánchez",
     },
-    inLanguage: "es-ES",
+    inLanguage: t.seo.inLanguage,
   };
 
   return (
     <Helmet title={seo.title} titleTemplate={seo.titleTemplate}>
-      <html lang="es" />
+      <html lang={lang} />
       <meta name="description" content={seo.description} />
       <link rel="canonical" href={seo.url} />
       <meta
@@ -142,12 +151,12 @@ export default function Seo({
 
       {/* Metadatos adicionales */}
       <meta name="author" content="Carlos Sánchez" />
-      <meta name="language" content="Spanish" />
+      <meta name="language" content={t.seo.language} />
       <meta name="revisit-after" content="7 days" />
       <meta name="rating" content="general" />
       <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
 
-      {openGraph(seo)}
+      {openGraph(seo, t.seo)}
       {twitterCard(seo, "@723Cartman")}
       {linkedIn()}
     </Helmet>
@@ -160,7 +169,11 @@ export default function Seo({
  * ignoraría y las etiquetas nunca llegarían al <head>. Por eso son funciones
  * que devuelven arrays de elementos con key.
  */
-const openGraph = (seo: Seo, appFbId?: string) => [
+const openGraph = (
+  seo: Seo,
+  locale: { ogLocale: string; ogLocaleAlt: string },
+  appFbId?: string,
+) => [
   <meta key="og:title" property="og:title" content={seo.title} />,
   <meta
     key="og:description"
@@ -172,8 +185,12 @@ const openGraph = (seo: Seo, appFbId?: string) => [
     property="og:site_name"
     content="Carlos Sánchez - Cloud & DevSecOps Engineer"
   />,
-  <meta key="og:locale" property="og:locale" content="es_ES" />,
-  <meta key="og:locale:alt" property="og:locale:alternate" content="en_US" />,
+  <meta key="og:locale" property="og:locale" content={locale.ogLocale} />,
+  <meta
+    key="og:locale:alt"
+    property="og:locale:alternate"
+    content={locale.ogLocaleAlt}
+  />,
   <meta key="og:url" property="og:url" content={seo.url} />,
   <meta key="og:image" property="og:image" content={seo.image} />,
   <meta

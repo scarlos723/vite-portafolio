@@ -5,6 +5,7 @@ import { Education } from "./components/Education";
 import { Experience } from "./components/Experience";
 
 import { Footer } from "./components/Footer";
+import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import Seo from "./components/Seo";
 import { Skills } from "./components/Skills";
 export const AppTwo = () => {
@@ -31,6 +32,7 @@ export const AppTwo = () => {
   return (
     <main>
       <Seo />
+      <LanguageSwitcher />
       <Banner />
       <Experience />
       <Skills />

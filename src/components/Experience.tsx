@@ -7,10 +7,11 @@ import {
 } from "motion/react";
 import { useMemo, useRef, useState } from "react";
 
-import { meData } from "../data/me";
+import { useI18n } from "../i18n/context";
 import { PromptHeading, TerminalWindow } from "./Terminal";
 
 export const Experience = () => {
+  const { me, t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -27,8 +28,8 @@ export const Experience = () => {
 
   // Altura dinámica basada en cantidad de experiencias
   const sectionHeight = useMemo(
-    () => `${meData.experience.length * 100}vh`,
-    [],
+    () => `${me.experience.length * 100}vh`,
+    [me.experience.length],
   );
 
   return (
@@ -51,17 +52,17 @@ export const Experience = () => {
           className="mb-12 px-4"
         >
           <PromptHeading
-            cmd="cat experience.log"
-            label="Experiencia"
+            cmd={t.experience.cmd}
+            label={t.experience.label}
             className="text-base sm:text-xl md:text-3xl font-bold"
           />
         </motion.div>
-        {meData.experience.map((exp, i) => (
+        {me.experience.map((exp, i) => (
           <BackgroundTitle
             key={i}
             title={exp.title}
             index={i}
-            total={meData.experience.length}
+            total={me.experience.length}
             progress={smoothProgress}
           />
         ))}
@@ -74,12 +75,12 @@ export const Experience = () => {
             transformStyle: "preserve-3d",
           }}
         >
-          {meData.experience.map((exp, index) => (
+          {me.experience.map((exp, index) => (
             <ExperienceCard
               key={exp.title}
               experience={exp}
               index={index}
-              total={meData.experience.length}
+              total={me.experience.length}
               progress={smoothProgress}
             />
           ))}
@@ -119,6 +120,7 @@ const ExperienceCard = ({
   progress,
 }: ExperienceCardProps) => {
   const { title, company, description, dates, jobs } = experience;
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   // Calcular rangos dinámicamente
@@ -228,7 +230,7 @@ const ExperienceCard = ({
                     className="text-sm text-cyan-400 transition hover:text-cyan-200 cursor-pointer"
                   >
                     <span className="text-emerald-400">$</span>{" "}
-                    {open ? "hide" : "ls"} ./responsabilidades{" "}
+                    {open ? "hide" : "ls"} ./{t.experience.responsibilities}{" "}
                     <span className="text-slate-400">
                       [{open ? "−" : "+"}
                       {jobs.length}]

@@ -6,7 +6,8 @@ import {
   type MotionValue,
 } from "motion/react";
 import { useRef } from "react";
-import { meData, type EducationItem } from "../data/me";
+import type { EducationItem } from "../data/me";
+import { useI18n } from "../i18n/context";
 import { PromptHeading, TerminalWindow } from "./Terminal";
 
 /* ──────────────────────────── Data ──────────────────────────── */
@@ -14,6 +15,7 @@ import { PromptHeading, TerminalWindow } from "./Terminal";
 /* ──────────────────────────── Main section ──────────────────── */
 
 export const Education = () => {
+  const { me, t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -31,7 +33,7 @@ export const Education = () => {
     <div
       ref={containerRef}
       className="relative"
-      style={{ height: `${meData.education.length * 70}vh` }}
+      style={{ height: `${me.education.length * 70}vh` }}
     >
       <section className="sticky top-0 h-screen flex flex-col justify-center items-center overflow-hidden">
         {/* ── Title ── */}
@@ -42,20 +44,20 @@ export const Education = () => {
           className="mb-10 px-4"
         >
           <PromptHeading
-            cmd="ls ./educacion"
-            label="Educación"
+            cmd={t.education.cmd}
+            label={t.education.label}
             className="text-base sm:text-xl md:text-3xl font-bold"
           />
         </motion.div>
 
         {/* ── Card stack area ── */}
         <div className="relative w-85 md:w-100 h-105">
-          {meData.education.map((edu, i) => (
+          {me.education.map((edu, i) => (
             <EducationCard
               key={edu.title}
               education={edu}
               index={i}
-              total={meData.education.length}
+              total={me.education.length}
               progress={smoothProgress}
             />
           ))}
@@ -147,12 +149,13 @@ const EducationCard = ({ education, index, total, progress }: CardProps) => {
 };
 
 const CardFace = ({ education }: { education: EducationItem }) => {
+  const { t } = useI18n();
   const isAcademy = education.type === "academia";
-  const dir = isAcademy ? "academia" : "complementario";
+  const dir = t.education.dir[education.type];
 
   return (
     <TerminalWindow
-      title={`~/educacion/${dir}/`}
+      title={`${t.education.path}/${dir}/`}
       className="h-full group transition-colors duration-500 hover:border-cyan-400/60"
     >
       <div className="flex h-full flex-col p-6">
@@ -169,7 +172,7 @@ const CardFace = ({ education }: { education: EducationItem }) => {
               isAcademy ? "bg-cyan-400" : "bg-emerald-400"
             }`}
           />
-          [{isAcademy ? "ACADEMIA" : "COMPLEMENTARIO"}]
+          [{t.education.badge[education.type]}]
         </span>
 
         <h3 className="text-base md:text-lg font-bold text-white leading-snug mb-2">
@@ -195,7 +198,7 @@ const CardFace = ({ education }: { education: EducationItem }) => {
             rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-1 text-sm text-cyan-400 transition hover:text-cyan-200 hover:underline"
           >
-            $ open ./certificado
+            $ open ./{t.education.certificate}
             <span aria-hidden="true">↗</span>
           </a>
         )}

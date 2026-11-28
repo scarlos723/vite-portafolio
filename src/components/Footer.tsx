@@ -1,19 +1,20 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
+import { useI18n } from "../i18n/context";
 import { TerminalWindow } from "./Terminal";
 
 export const Footer = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [message, setMessage] = useState(
-    "Hola Carlos, vi tu portfolio y me gustaría contactarte...",
-  );
+  const { me, t } = useI18n();
+  // null = el usuario no ha editado el mensaje: sigue el idioma activo.
+  const [custom, setCustom] = useState<string | null>(null);
+  const message = custom ?? t.footer.defaultMessage;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     // Abrir LinkedIn en nueva pestaña con mensaje copiado
-    const linkedInUrl = "https://www.linkedin.com/in/carlos-sanchez-69b277196/";
     navigator.clipboard.writeText(message);
-    window.open(linkedInUrl, "_blank");
+    window.open(me.linkedin, "_blank");
     setIsOpen(false);
   };
 
@@ -26,7 +27,7 @@ export const Footer = () => {
           <span>:</span>
           <span className="text-sky-400">~</span>
           <span>$ </span>
-          <span className="text-slate-300">echo &quot;¿Hablamos?&quot;</span>
+          <span className="text-slate-300">echo &quot;{t.footer.echo}&quot;</span>
         </p>
         <motion.button
           onClick={() => setIsOpen(true)}
@@ -37,7 +38,7 @@ export const Footer = () => {
           <span aria-hidden="true" className="text-emerald-400">
             $
           </span>
-          <span>./contactar --linkedin</span>
+          <span>{t.footer.contact}</span>
         </motion.button>
       </div>
 
@@ -62,7 +63,7 @@ export const Footer = () => {
               className="fixed inset-0 flex items-center justify-center z-50 p-4 pointer-events-none"
             >
               <TerminalWindow
-                title="~/contacto/send_message.sh"
+                title={t.footer.modalPath}
                 className="w-full max-w-md pointer-events-auto"
               >
                 <div className="p-6">
@@ -70,10 +71,10 @@ export const Footer = () => {
                     <span className="text-emerald-400">$</span> ./send_message.sh
                   </p>
                   <h3 className="text-lg font-bold text-white">
-                    Enviar mensaje
+                    {t.footer.heading}
                   </h3>
                   <p className="mb-5 text-sm text-slate-400">
-                    Te redirigiremos a LinkedIn
+                    {t.footer.redirect}
                   </p>
 
                   <form onSubmit={handleSubmit} className="space-y-4">
@@ -82,12 +83,12 @@ export const Footer = () => {
                         htmlFor="footer-message"
                         className="block text-xs text-slate-400 mb-2"
                       >
-                        # tu mensaje (se copiará automáticamente)
+                        {t.footer.messageLabel}
                       </label>
                       <textarea
                         id="footer-message"
                         value={message}
-                        onChange={(e) => setMessage(e.target.value)}
+                        onChange={(e) => setCustom(e.target.value)}
                         rows={4}
                         className="w-full resize-none rounded border border-slate-700 bg-black/60 px-4 py-3 text-sm text-emerald-300 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
                       />
@@ -99,20 +100,19 @@ export const Footer = () => {
                         onClick={() => setIsOpen(false)}
                         className="flex-1 rounded border border-slate-600 px-4 py-3 text-slate-300 transition-colors hover:bg-slate-800"
                       >
-                        [ cancelar ]
+                        {t.footer.cancel}
                       </button>
                       <button
                         type="submit"
                         className="flex-1 rounded border border-cyan-400/60 bg-cyan-400/10 px-4 py-3 font-semibold text-cyan-200 transition hover:shadow-[0_0_20px_rgba(10,186,255,0.4)]"
                       >
-                        [ abrir linkedin ]
+                        {t.footer.submit}
                       </button>
                     </div>
                   </form>
 
                   <p className="mt-4 text-center text-xs text-slate-400">
-                    El mensaje se copiará al portapapeles para que lo pegues
-                    fácilmente
+                    {t.footer.hint}
                   </p>
                 </div>
               </TerminalWindow>

@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { meData } from "../data/me";
+import { useI18n } from "../i18n/context";
 
 // three.js va en su propio chunk: no bloquea el primer render del texto
 const NeonSphere = lazy(() => import("./NeonSphere"));
@@ -34,6 +34,7 @@ const useTyped = (text: string, delay = 600, speed = 90) => {
 };
 
 export const Banner = () => {
+  const { me } = useI18n();
   const { typed, done } = useTyped(COMMAND);
   const textRef = useRef<HTMLDivElement>(null);
   const blackoutRef = useRef<HTMLDivElement>(null);
@@ -118,14 +119,14 @@ export const Banner = () => {
                   "0 0 12px rgba(10,186,255,0.7), 0 0 40px rgba(34,88,253,0.5)",
               }}
             >
-              {meData.name}
+              {me.name}
             </h1>
             <p className="mt-3 text-base xl:text-xl text-cyan-100/80 md:w-120 xl:w-160 mx-auto">
-              {meData.title}
+              {me.title}
             </p>
             <a
               className="mt-6 xl:mt-10 inline-block rounded border border-cyan-400/60 px-4 py-2 text-sm text-cyan-300 transition hover:bg-cyan-400/10 hover:shadow-[0_0_20px_rgba(10,186,255,0.5)]"
-              href={meData.linkedin}
+              href={me.linkedin}
               target="_blank"
               rel="noreferrer"
             >
