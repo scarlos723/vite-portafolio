@@ -11,9 +11,26 @@ pnpm dev        # vite dev server (falls back to the next free port if 5173 is t
 pnpm build      # tsc -b && vite build  (typecheck failures, e.g. unused imports, fail the build)
 pnpm lint       # eslint .
 pnpm preview    # serve the production build
+pnpm test                          # vitest run (jsdom + Testing Library), all unit/component tests
+pnpm test:watch                    # vitest in watch mode
+pnpm exec vitest run src/components/Footer.test.tsx   # single file
+pnpm exec vitest run -t "abre el modal"                # single test by name
+pnpm size                          # gzip bundle budgets on dist/ (run `pnpm build` first)
+pnpm perf                          # build + bundle budgets + Lighthouse CI (mobile preset, median of 3)
+pnpm perf:desktop                  # build + Lighthouse CI with the desktop preset
 ```
 
-There is no test runner configured. `.claude/launch.json` defines a `vite-dev` server for the in-app browser preview.
+`.claude/launch.json` defines a `vite-dev` server for the in-app browser preview.
+
+### Testing notes
+
+Full human guide (thresholds, baseline numbers, CI sketch): `docs/testing-y-rendimiento.md`.
+
+- Tests live next to the code (`*.test.ts(x)`); setup is `src/test/setup.ts`, which stubs `matchMedia`, `ResizeObserver` and `IntersectionObserver` (missing in jsdom). Vitest config is in `vite.config.ts` (imports `defineConfig` from `vitest/config`).
+- `NeonSphere` needs WebGL: `Banner.test.tsx` mocks it, and `NeonSphere.test.tsx` only covers the no-WebGL fallback. The render loop / scroll dive is verified manually in the browser.
+- Experience/Education cards are stacked and the invisible ones get `pointer-events: none` from motion values, so click them with `fireEvent`, not `userEvent`.
+- `react-helmet` only reads direct `<meta>/<link>/<script>` children of `<Helmet>`; `Seo.tsx` therefore builds Open Graph/Twitter groups with plain functions returning keyed arrays, not components (a regression test covers this).
+- Performance: `lighthouserc.json` (mobile) and `lighthouserc.desktop.json` hold the Lighthouse CI assertions (accessibility/SEO/best-practices and CLS are errors; performance score, LCP and TBT are warnings). Lighthouse results vary a lot when the machine is busy (a single run on a loaded machine gave perf 49 vs 93 median-of-3), so close dev servers before trusting a number. `scripts/check-bundle-size.mjs` fails if an entry/lazy chunk exceeds its gzip budget or if three.js lands in the entry chunk. Reports go to the git-ignored `.lighthouseci/`. Lighthouse needs a local Chrome.
 
 Optional env var: `VITE_GA_MEASUREMENT_ID` (see `.env.example`); without it GA is skipped with a console warning. Deployed on Vercel (`vercel.json` sets security headers and immutable caching for `/assets/*`).
 

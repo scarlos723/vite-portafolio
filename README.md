@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Portafolio — Carlos Sánchez
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio personal de **Cloud & DevSecOps Engineer | Full Stack Developer**, con estética de terminal y un banner en three.js: una esfera neon wireframe en la que la cámara "entra" al hacer scroll.
 
-Currently, two official plugins are available:
+Stack: React 19, Vite, TypeScript, Tailwind v4, `motion`, three.js. Despliegue en Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Empezar
 
-## React Compiler
+Requiere Node 24 y [pnpm](https://pnpm.io).
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Variable opcional (ver `.env.example`): `VITE_GA_MEASUREMENT_ID`, para Google Analytics. Sin ella, GA se omite.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Comandos
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Comando | Qué hace |
+| --- | --- |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm build` | Typecheck y build de producción en `dist/` |
+| `pnpm preview` | Sirve el build |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Pruebas funcionales (Vitest) |
+| `pnpm size` | Presupuesto de tamaño del bundle |
+| `pnpm perf` | Build, presupuesto de bundle y Lighthouse CI |
+
+## Estructura
+
+- `src/data/me.ts`: todo el contenido (nombre, experiencia, educación, skills). Se edita aquí, no en los componentes.
+- `src/components/`: una sección por componente (`Banner`, `Experience`, `Skills`, `Education`, `Footer`) y las piezas compartidas de estilo terminal en `Terminal.tsx`.
+- `docs/`: currículum en markdown, posicionamiento profesional y la guía de [testing y rendimiento](docs/testing-y-rendimiento.md).
+- `AGENTS.md`: guía de arquitectura y convenciones para asistentes de IA.
